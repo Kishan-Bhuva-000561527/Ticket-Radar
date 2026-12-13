@@ -199,9 +199,9 @@ Actual parking rules must be checked against posted signs and official municipal
 
 | Team member | Final presentation contribution |
 | --- | --- |
-| Pooja Jaysukhbhai Vekariya | Slides 1–6: problem, objectives, motivation, beneficiaries, related work and solution |
-| Kishan Dineshbhai Bhuva | Slides 7–13: dataset, preprocessing, EDA, mapping and model preparation |
-| Hasibur Rahman Limon | Slides 14–23: model training, evaluation, web application, demonstration and conclusion |
+| Pooja Jaysukhbhai Vekariya | Problem, objectives, motivation, beneficiaries, related work and solution |
+| Kishan Dineshbhai Bhuva | Dataset, preprocessing, EDA, mapping and model preparation |
+| Hasibur Rahman Limon | Model training, evaluation, web application, demonstration and conclusion |
 
 **Supervisor:** Dr. Abu Hena Al Muktadir  
 **Institution:** Saskatchewan Polytechnic  
