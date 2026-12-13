@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5d117e928b9825a1ec48584dc495d27c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 650.0px;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+    position:fixed;
+    top:20px;
+    left:60px;
+    z-index:9999;
+    background:white;
+    color:#222;
+    padding:15px;
+    border:1px solid #bbb;
+    border-radius:8px;
+    font-size:13px;
+    max-width:250px;
+    box-shadow:0px 2px 8px #999;
+">
+    <b style="font-size:16px;">TicketRadar</b><br>Logistic Regression<br>
+    Predicted Parking Ticket Streets<br>
+    <b>Tuesday at 10:00</b>
+    <hr>
+<span style="color:red">&#9679;</span> 1. HAMILTON ST — 7.58%<br><span style="color:orange">&#9679;</span> 2. SMITH ST — 6.31%<br><span style="color:blue">&#9679;</span> 3. SCARTH ST — 5.17%<br><span style="color:green">&#9679;</span> 4. 13TH AVE — 4.87%<br><span style="color:purple">&#9679;</span> 5. MCINTYRE ST — 4.74%<br>
+    <hr>
+    <small>
+    Historical marker locations, not exact future ticket addresses.
+    </small>
+</div>
+    
+            <div class="folium-map" id="map_5d117e928b9825a1ec48584dc495d27c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5d117e928b9825a1ec48584dc495d27c = L.map(
+                "map_5d117e928b9825a1ec48584dc495d27c",
+                {
+                    center: [50.4452, -104.6189],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_5d117e928b9825a1ec48584dc495d27c);
+
+            
+
+        
+    
+            var tile_layer_5b359d8f14eb9cd44b0e1782c54d6fbd = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri and its data providers",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5b359d8f14eb9cd44b0e1782c54d6fbd.addTo(map_5d117e928b9825a1ec48584dc495d27c);
+        
+    
+            var tile_layer_3043480cc181cbefa8226dd0c301ecfa = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_c6ea7beef7240d180082d8195e35ae19 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri and its imagery providers",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var marker_fcb98620d6499cf13766cf6f9ef627c0 = L.marker(
+                [50.4566764, -104.609388],
+                {
+}
+            ).addTo(map_5d117e928b9825a1ec48584dc495d27c);
+        
+    
+            var icon_b9098981acbd38f2f846cac728f73795 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_47fcc10a9db5ccdfd03db69ee64a98e0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7703ccbfb7754a9899102112bd201059 = $(`<div id="html_7703ccbfb7754a9899102112bd201059" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:230px;">         <h4>Rank 1: HAMILTON ST</h4>         <hr>         <b>Period:</b> Tuesday at 10:00<br>         <b>Model Score:</b> 7.58%<br>         <b>Latitude:</b> 50.456676<br>         <b>Longitude:</b> -104.609388<br>         <hr>         Representative historical ticket location     </div>     </div>`)[0];
+                popup_47fcc10a9db5ccdfd03db69ee64a98e0.setContent(html_7703ccbfb7754a9899102112bd201059);
+            
+        
+
+        marker_fcb98620d6499cf13766cf6f9ef627c0.bindPopup(popup_47fcc10a9db5ccdfd03db69ee64a98e0)
+        ;
+
+        
+    
+    
+            marker_fcb98620d6499cf13766cf6f9ef627c0.bindTooltip(
+                `<div>
+                     #1 HAMILTON ST — 7.58%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fcb98620d6499cf13766cf6f9ef627c0.setIcon(icon_b9098981acbd38f2f846cac728f73795);
+            
+    
+            var marker_c99ccee23593200c2ceb7331e4feb9f8 = L.marker(
+                [50.4739416, -104.6151621],
+                {
+}
+            ).addTo(map_5d117e928b9825a1ec48584dc495d27c);
+        
+    
+            var icon_cdb95b69dcf111915d0061740dcaa1a1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0fc853018eb3c283d71899777e6fc511 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3d44ca4d30ae051dab8da1c150826c7b = $(`<div id="html_3d44ca4d30ae051dab8da1c150826c7b" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:230px;">         <h4>Rank 2: SMITH ST</h4>         <hr>         <b>Period:</b> Tuesday at 10:00<br>         <b>Model Score:</b> 6.31%<br>         <b>Latitude:</b> 50.473942<br>         <b>Longitude:</b> -104.615162<br>         <hr>         Representative historical ticket location     </div>     </div>`)[0];
+                popup_0fc853018eb3c283d71899777e6fc511.setContent(html_3d44ca4d30ae051dab8da1c150826c7b);
+            
+        
+
+        marker_c99ccee23593200c2ceb7331e4feb9f8.bindPopup(popup_0fc853018eb3c283d71899777e6fc511)
+        ;
+
+        
+    
+    
+            marker_c99ccee23593200c2ceb7331e4feb9f8.bindTooltip(
+                `<div>
+                     #2 SMITH ST — 6.31%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c99ccee23593200c2ceb7331e4feb9f8.setIcon(icon_cdb95b69dcf111915d0061740dcaa1a1);
+            
+    
+            var marker_a863fa70d5d5174678b89d2b8977c914 = L.marker(
+                [50.4478158, -104.6108384],
+                {
+}
+            ).addTo(map_5d117e928b9825a1ec48584dc495d27c);
+        
+    
+            var icon_fdab9f79f9e583b872e182e15f041bf9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_29c41b2634b5ce91de1e1249aa8f81bc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7acd357f51bc3574b257d6b933e5fbf2 = $(`<div id="html_7acd357f51bc3574b257d6b933e5fbf2" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:230px;">         <h4>Rank 3: SCARTH ST</h4>         <hr>         <b>Period:</b> Tuesday at 10:00<br>         <b>Model Score:</b> 5.17%<br>         <b>Latitude:</b> 50.447816<br>         <b>Longitude:</b> -104.610838<br>         <hr>         Representative historical ticket location     </div>     </div>`)[0];
+                popup_29c41b2634b5ce91de1e1249aa8f81bc.setContent(html_7acd357f51bc3574b257d6b933e5fbf2);
+            
+        
+
+        marker_a863fa70d5d5174678b89d2b8977c914.bindPopup(popup_29c41b2634b5ce91de1e1249aa8f81bc)
+        ;
+
+        
+    
+    
+            marker_a863fa70d5d5174678b89d2b8977c914.bindTooltip(
+                `<div>
+                     #3 SCARTH ST — 5.17%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a863fa70d5d5174678b89d2b8977c914.setIcon(icon_fdab9f79f9e583b872e182e15f041bf9);
+            
+    
+            var marker_0bc83cdb0360f5cc46207f9294aa74dd = L.marker(
+                [50.4455348, -104.6419036],
+                {
+}
+            ).addTo(map_5d117e928b9825a1ec48584dc495d27c);
+        
+    
+            var icon_046076b653c5bd21d76489a3af668618 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8df845f0e2c31c9ef5c1d058b40b2a2f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c7d201a3618c19723e668b16d6c040c0 = $(`<div id="html_c7d201a3618c19723e668b16d6c040c0" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:230px;">         <h4>Rank 4: 13TH AVE</h4>         <hr>         <b>Period:</b> Tuesday at 10:00<br>         <b>Model Score:</b> 4.87%<br>         <b>Latitude:</b> 50.445535<br>         <b>Longitude:</b> -104.641904<br>         <hr>         Representative historical ticket location     </div>     </div>`)[0];
+                popup_8df845f0e2c31c9ef5c1d058b40b2a2f.setContent(html_c7d201a3618c19723e668b16d6c040c0);
+            
+        
+
+        marker_0bc83cdb0360f5cc46207f9294aa74dd.bindPopup(popup_8df845f0e2c31c9ef5c1d058b40b2a2f)
+        ;
+
+        
+    
+    
+            marker_0bc83cdb0360f5cc46207f9294aa74dd.bindTooltip(
+                `<div>
+                     #4 13TH AVE — 4.87%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0bc83cdb0360f5cc46207f9294aa74dd.setIcon(icon_046076b653c5bd21d76489a3af668618);
+            
+    
+            var marker_d801f29d94eeea469a6487b928c2bba2 = L.marker(
+                [50.4496034, -104.6165936],
+                {
+}
+            ).addTo(map_5d117e928b9825a1ec48584dc495d27c);
+        
+    
+            var icon_18383efa5682416e71792cb027e08a57 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_60eb3154c533723de1dbdaf8331bf2c6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ae7cba00525665c726726637362eeab = $(`<div id="html_4ae7cba00525665c726726637362eeab" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:230px;">         <h4>Rank 5: MCINTYRE ST</h4>         <hr>         <b>Period:</b> Tuesday at 10:00<br>         <b>Model Score:</b> 4.74%<br>         <b>Latitude:</b> 50.449603<br>         <b>Longitude:</b> -104.616594<br>         <hr>         Representative historical ticket location     </div>     </div>`)[0];
+                popup_60eb3154c533723de1dbdaf8331bf2c6.setContent(html_4ae7cba00525665c726726637362eeab);
+            
+        
+
+        marker_d801f29d94eeea469a6487b928c2bba2.bindPopup(popup_60eb3154c533723de1dbdaf8331bf2c6)
+        ;
+
+        
+    
+    
+            marker_d801f29d94eeea469a6487b928c2bba2.bindTooltip(
+                `<div>
+                     #5 MCINTYRE ST — 4.74%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d801f29d94eeea469a6487b928c2bba2.setIcon(icon_18383efa5682416e71792cb027e08a57);
+            
+    
+            map_5d117e928b9825a1ec48584dc495d27c.fitBounds(
+                [[50.4566764, -104.609388], [50.4739416, -104.6151621], [50.4478158, -104.6108384], [50.4455348, -104.6419036], [50.4496034, -104.6165936]],
+                {"maxZoom": 15, "padding": [40, 40]}
+            );
+        
+    
+            var layer_control_2dc003aafbe3618a63779d22557b618f_layers = {
+                base_layers : {
+                    "Esri World Street Map" : tile_layer_5b359d8f14eb9cd44b0e1782c54d6fbd,
+                    "OpenStreetMap" : tile_layer_3043480cc181cbefa8226dd0c301ecfa,
+                    "Satellite Map" : tile_layer_c6ea7beef7240d180082d8195e35ae19,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_2dc003aafbe3618a63779d22557b618f = L.control.layers(
+                layer_control_2dc003aafbe3618a63779d22557b618f_layers.base_layers,
+                layer_control_2dc003aafbe3618a63779d22557b618f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5d117e928b9825a1ec48584dc495d27c);
+
+        
+</script>
+</html>
